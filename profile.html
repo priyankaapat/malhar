@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Profile - MyShop</title>
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🛒 MyShop</div>
+    <button onclick="logout()" class="btn logout">Logout</button>
+</header>
+
+<div class="profile-container">
+
+<div class="profile-card">
+    <h2 id="displayName"></h2>
+    <p id="displayEmail"></p>
+</div>
+
+<div class="section">
+    <h3>🔐 Change Password</h3>
+    <input type="password" id="oldPass" placeholder="Old Password">
+    <input type="password" id="newPass" placeholder="New Password">
+    <button onclick="changePassword()" class="btn">Update Password</button>
+</div>
+
+<div class="section">
+    <h3>📦 Order History</h3>
+    <ul id="orderList"></ul>
+</div>
+
+<div class="section">
+    <h3>🏠 Saved Address</h3>
+    <input type="text" id="addressInput" placeholder="Enter Address">
+    <button onclick="saveAddress()" class="btn">Save Address</button>
+    <p id="savedAddress"></p>
+</div>
+
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

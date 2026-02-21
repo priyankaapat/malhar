@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MyShop - Premium Furniture</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    height:100vh;
+    overflow:hidden;
+}
+
+
+/* Floating WhatsApp Button */
+.whatsapp-float{
+position:fixed;
+bottom:25px;
+right:25px;
+z-index:1000;
+animation:float 2s ease-in-out infinite;
+}
+
+.whatsapp-float img{
+border-radius:50%;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.whatsapp-float img:hover{
+transform:scale(1.1);
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+100%{transform:translateY(0);}
+}
+
+
+/* BACKGROUND IMAGE */
+body::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=1600') no-repeat center center/cover;
+    filter:brightness(60%);
+    z-index:-1;
+}
+
+/* FLOATING FORM */
+.auth-container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:40px;
+    width:380px;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    animation:fadeSlide 1s ease;
+}
+
+/* Animation */
+@keyframes fadeSlide{
+    from{
+        opacity:0;
+        transform:translate(-50%,-60%);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%);
+    }
+}
+
+.auth-container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.auth-container input,
+.auth-container select{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.auth-container button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    background:black;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.auth-container button:hover{
+    background:#333;
+}
+
+.google-btn{
+    background:#4285F4;
+}
+
+.google-btn:hover{
+    background:#3367d6;
+}
+
+hr{
+    margin:20px 0;
+}
+
+/* Responsive */
+@media(max-width:480px){
+    .auth-container{
+        width:90%;
+        padding:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+<h2>MyShop Furniture</h2>
+
+<select id="role">
+<option value="user">User Login</option>
+<option value="admin">Admin Login</option>
+</select>
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="emailLogin()">Login / Register</button>
+
+<hr>
+
+<h4>Login with Mobile OTP</h4>
+<input type="text" id="mobile" placeholder="+91XXXXXXXXXX">
+<div id="recaptcha-container"></div>
+<button onclick="sendOTP()">Send OTP</button>
+
+<input type="text" id="otp" placeholder="Enter OTP">
+<button onclick="verifyOTP()">Verify OTP</button>
+
+<hr>
+
+<button class="google-btn" onclick="googleLogin()">Login with Google</button>
+
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+
+<script>
+
+// 🔥 Paste Your Firebase Config Here
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// Email Login
+function emailLogin(){
+    let email=document.getElementById("email").value;
+    let password=document.getElementById("password").value;
+    let role=document.getElementById("role").value;
+
+    auth.signInWithEmailAndPassword(email,password)
+    .then(()=>{ redirectUser(role); })
+    .catch(()=>{
+        auth.createUserWithEmailAndPassword(email,password)
+        .then(()=>{ redirectUser(role); });
+    });
+}
+
+// Google Login
+function googleLogin(){
+    const provider=new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider)
+    .then(()=>{ redirectUser("user"); });
+}
+
+// Phone Auth Setup
+window.onload=function(){
+    window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha-container');
+}
+
+// Send OTP
+function sendOTP(){
+    let phone=document.getElementById("mobile").value;
+
+    auth.signInWithPhoneNumber(phone,window.recaptchaVerifier)
+    .then(function(confirmationResult){
+        window.confirmationResult=confirmationResult;
+        alert("OTP Sent Successfully");
+    })
+    .catch(function(error){
+        alert(error.message);
+    });
+}
+
+// Verify OTP
+function verifyOTP(){
+    let code=document.getElementById("otp").value;
+
+    confirmationResult.confirm(code)
+    .then(function(){
+        redirectUser("user");
+    })
+    .catch(function(){
+        alert("Invalid OTP");
+    });
+}
+
+// Role Redirect
+function redirectUser(role){
+    if(role==="admin"){
+        window.location.href="admin-dashboard.html";
+    }else{
+        window.location.href="dashboard.html";
+    }
+}
+
+</script>
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="55px">
+</a>
+
+</body>
+</html>

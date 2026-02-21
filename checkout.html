@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center;margin:20px;">💳 Fake Checkout</h2>
+
+<div style="max-width:400px;margin:50px auto;">
+<input type="text" placeholder="Card Number" style="width:100%;padding:10px;margin-bottom:10px;">
+<input type="text" placeholder="Expiry Date" style="width:100%;padding:10px;margin-bottom:10px;">
+<input type="text" placeholder="CVV" style="width:100%;padding:10px;margin-bottom:10px;">
+<button class="btn" style="width:100%;" onclick="placeOrder()">Pay Now</button>
+</div>
+
+<script>
+function placeOrder(){
+  alert("✅ Order Placed Successfully!");
+  localStorage.removeItem("cart");
+  window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

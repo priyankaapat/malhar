@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Amazon Clone</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* 🔥 SLIDER ANIMATION ADDED */
+.slider{
+    position: relative;
+    overflow: hidden;
+}
+
+.slide{
+    position: absolute;
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active{
+    opacity: 1;
+    animation: zoomEffect 6s ease-in-out;
+}
+
+@keyframes zoomEffect{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.05); }
+    100%{ transform: scale(1); }
+}
+
+/* 🔥 SLIDER QUOTE STYLE */
+.slider-quote {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    background: rgba(0,0,0,0.6);
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    width: 80%;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.slider-quote span {
+    display: block;
+    font-size: 18px;
+    margin-top: 10px;
+    font-weight: normal;
+}
+
+/* 🔥 SECTION LAYOUT */
+.location-furniture-section{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:60px 8%;
+    background:#f5f5f5;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.location-box{
+    flex:1;
+    min-width:300px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    animation: fadeUp 1.2s ease;
+}
+
+.map-container iframe{
+    width:100%;
+    height:200px;
+    border:0;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+.store-status{
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.whatsapp-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 20px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.whatsapp-btn:hover{
+    background:#1ebd5a;
+}
+
+/* 🔥 AUTO SLIDING GALLERY */
+.furniture-gallery{
+    flex:1;
+    overflow:hidden;
+    min-width:300px;
+}
+
+.gallery-track{
+    display:flex;
+    gap:20px;
+    animation: autoSlide 20s linear infinite;
+}
+
+.gallery-track img{
+    width:200px;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.4s;
+}
+
+.gallery-track img:hover{
+    transform:scale(1.1);
+}
+
+/* Sliding animation */
+@keyframes autoSlide{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+
+/* Entrance animation */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -60%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🛒 MyShop</div>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="showSuggestions()">
+    <div id="suggestionBox" class="suggestions"></div>
+</div>
+
+  <div class="icons">
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <a href="wishlist.html" id="wishlistCount">❤️ 0</a>
+      <a href="cart.html" id="cartCount">🛒 0</a>
+  </div>
+</header>
+
+<!-- 🔥 SLIDER -->
+<div class="slider">
+    <button class="arrow left" onclick="prevSlide()">❮</button>
+
+    <img class="slide active" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+    <img class="slide" src="https://images.unsplash.com/photo-1598300056393-4aac492f4344">
+    <img class="slide" src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf">
+
+    <div class="slider-quote">
+        Transform Your Home Into Luxury ✨  
+        <span>Premium Furniture • Best Prices • Limited Time Offers</span>
+    </div>
+
+    <button class="arrow right" onclick="nextSlide()">❯</button>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="productContainer">
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85"
+onclick="openGallery(this)"
+data-title="Wooden Bed"
+data-price="₹30000"
+data-description="Solid Sheesham wood king size bed with storage. Durable and elegant finish.">
+<h4>Wooden Bed</h4>
+<p>₹30000</p>
+<button class="btn" onclick="addCart()">Add to Cart</button>
+<button class="btn" onclick="addWishlist()">❤️ Wishlist</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344"
+onclick="openGallery(this); openDescription(this)"
+data-title="Dining Table"
+data-price="₹18000"
+data-description="6 seater modern dining table made with premium engineered wood. Stylish & space saving.">
+<h4>Dining Table</h4>
+<p>₹18000</p>
+<button class="btn" onclick="addCart()">Add to Cart</button>
+<button class="btn" onclick="addWishlist()">❤️ Wishlist</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf"
+onclick="openGallery(this); openDescription(this)"
+data-title="Office Chair"
+data-price="₹6000"
+data-description="Ergonomic office chair with lumbar support and adjustable height. Comfortable for long work hours.">
+<h4>Office Chair</h4>
+<p>₹6000</p>
+<button class="btn" onclick="addCart()">Add to Cart</button>
+<button class="btn" onclick="addWishlist()">❤️ Wishlist</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace"
+onclick="openGallery(this); openDescription(this)"
+data-title="Modern Couch"
+data-price="₹22000"
+data-description="Modern fabric couch with soft cushioning and elegant finish. Ideal for apartments.">
+<h4>Modern Couch</h4>
+<p>₹22000</p>
+<button class="btn" onclick="addCartWithData(this)">Add to Cart</button>
+<button class="btn" onclick="addWishlist()">❤️ Wishlist</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7"
+onclick="openGallery(this); openDescription(this)"
+data-title="Luxury Wardrobe"
+data-price="₹45000"
+data-description="Spacious 4-door wardrobe with mirror and storage shelves. Premium wooden finish.">
+<h4>Luxury Wardrobe</h4>
+<p>₹45000</p>
+<button class="btn" onclick="addCartWithData(this)">Add to Cart</button>
+<button class="btn" onclick="addWishlist()">❤️ Wishlist</button>
+</div>
+
+
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace"
+onclick="openGallery(this); openDescription(this)"
+data-title="Modern Couch"
+data-price="₹22000"
+data-description="Modern fabric couch with soft cushioning and elegant finish. Ideal for apartments.">
+<h4>Modern Couch</h4>
+<p>₹22000</p>
+<button class="btn" onclick="addCartWithData(this)">Add to Cart</button>
+<button class="btn" onclick="addWishlist()">❤️ Wishlist</button>
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+/* 🔥 SLIDER SCRIPT ADDED */
+let slides = document.querySelectorAll(".slide");
+let currentIndex = 0;
+
+function showSlide(index){
+    slides.forEach((slide,i)=>{
+        slide.classList.remove("active");
+        if(i===index){
+            slide.classList.add("active");
+        }
+    });
+}
+
+function nextSlide(){
+    currentIndex++;
+    if(currentIndex>=slides.length){
+        currentIndex=0;
+    }
+    showSlide(currentIndex);
+}
+
+function prevSlide(){
+    currentIndex--;
+    if(currentIndex<0){
+        currentIndex=slides.length-1;
+    }
+    showSlide(currentIndex);
+}
+
+setInterval(nextSlide,4000);
+
+</script>
+
+<!-- 🔥 LOCATION + GALLERY + WHATSAPP SECTION -->
+<section class="location-furniture-section">
+
+<div class="location-box">
+    <h2>📍 Our Store Location</h2>
+    <p>Pune, Maharashtra, India</p>
+
+    <!-- Google Map Embed -->
+    <div class="map-container">
+        <iframe 
+        src="https://www.google.com/maps?q=Pune,Maharashtra&output=embed"
+        allowfullscreen=""
+        loading="lazy">
+        </iframe>
+    </div>
+
+    <!-- Live Store Timing -->
+    <p id="storeStatus" class="store-status"></p>
+
+    <!-- WhatsApp Message -->
+    <a href="https://wa.me/9325739859" target="_blank" class="whatsapp-btn">
+        💬 Send Message on WhatsApp
+    </a>
+</div>
+
+<div class="furniture-gallery">
+    <div class="gallery-track">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+        <img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344">
+        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7">
+    </div>
+</div>
+
+</section>
+
+
+
+<footer class="premium-footer">
+<div class="footer-container">
+    <div class="footer-section">
+        <h4>🛒 MyShop</h4>
+        <p>Your trusted premium furniture store.</p>
+    </div>
+    <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+       
+    </div>
+    <div class="footer-section">
+        <h4>Customer Service</h4>
+        <a href="#">FAQs</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Return Policy</a>
+        <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-section">
+        <h4>Follow Us</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">YouTube</a>
+    </div>
+</div>
+
+<div class="footer-bottom">
+    © 2026 MyShop | Designed with ❤️ in India
+</div>
+</footer>
+
+<a href="https://wa.me/9325739859" target="_blank" class="whatsapp-float">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+
+</body>
+</html>

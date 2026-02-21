@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - MyShop</title>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+background:#ffffff;   /* Background changed to white */
+color:#000;           /* Text color changed for visibility */
+overflow-x:hidden;
+}
+
+.about-box{
+max-width:900px;
+margin:auto;
+background:rgba(0,0,0,0.03);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 30px rgba(0,0,0,0.1);
+border:1px solid rgba(0,0,0,0.2);
+}
+
+.contact-form{
+margin-top:40px;
+display:flex;
+flex-direction:column;
+align-items:center;
+border:1px solid rgba(0,0,0,0.2);
+padding:20px;
+border-radius:15px;
+}
+
+.newsletter{
+margin-top:50px;
+background:rgba(0,0,0,0.03);
+padding:30px;
+border-radius:20px;
+border:1px solid rgba(0,0,0,0.2);
+}
+
+/* Input & Textarea Border */
+input, textarea{
+width:100%;
+max-width:400px;
+padding:15px;
+margin:10px 0;
+border:1px solid rgba(0,0,0,0.3);   /* Border added */
+border-radius:12px;
+background:#f5f5f5;
+color:#000;
+outline:none;
+}
+
+/* Button Border */
+button{
+padding:12px 25px;
+border:1px solid rgba(0,0,0,0.3);   /* Border added */
+border-radius:12px;
+background:#00f2ff;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+
+
+/* Floating WhatsApp Button */
+.whatsapp-float{
+position:fixed;
+bottom:25px;
+right:25px;
+z-index:1000;
+animation:float 2s ease-in-out infinite;
+}
+
+.whatsapp-float img{
+border-radius:50%;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.whatsapp-float img:hover{
+transform:scale(1.1);
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+100%{transform:translateY(0);}
+}
+
+
+
+
+
+/* HEADER */
+header{
+background:#111;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:white;
+}
+
+header a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+transition:0.3s;
+}
+
+header a:hover{
+color:#00f2ff;
+}
+
+/* SECTION */
+.section{
+padding:60px 20px;
+text-align:center;
+}
+
+.about-box{
+max-width:900px;
+margin:auto;
+background:rgba(0,0,0,0.03);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 30px rgba(0,0,0,0.1);
+}
+
+/* CONTACT FORM */
+.contact-form{
+margin-top:40px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+input, textarea{
+width:100%;
+max-width:400px;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+background:#f5f5f5;
+color:#000;
+outline:none;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:12px;
+background:#00f2ff;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #00f2ff;
+}
+
+/* MAP */
+iframe{
+width:100%;
+height:300px;
+border:none;
+border-radius:15px;
+margin-top:30px;
+}
+
+/* NEWSLETTER */
+.newsletter{
+margin-top:50px;
+background:rgba(0,0,0,0.03);
+padding:30px;
+border-radius:20px;
+}
+
+/* FOOTER */
+footer{
+background:#000;
+padding:60px 20px;
+margin-top:60px;
+position:relative;
+color:white;
+}
+
+.footer-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:space-around;
+}
+
+.footer-section{
+margin:20px;
+animation:fadeUp 1s ease;
+}
+
+.footer-section a{
+display:block;
+color:white;
+text-decoration:none;
+margin:6px 0;
+transition:0.3s;
+}
+
+.footer-section a:hover{
+color:#00f2ff;
+transform:translateX(5px);
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:30px;
+color:#aaa;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:768px){
+.footer-container{
+flex-direction:column;
+align-items:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🛒 MyShop</div>
+<div>
+<a href="index.html">Home</a>
+
+<a href="login.html">Login</a>
+</div>
+</header>
+
+<section class="section">
+
+<div class="about-box">
+
+<h2>About MyShop</h2>
+<p>
+We provide premium quality furniture for modern homes.
+Luxury meets comfort at affordable prices.
+</p>
+
+<h3>📍 Our Location</h3>
+<p>
+MG Road, Shivaji Nagar, Pune, Maharashtra - 411005
+</p>
+
+<iframe src="https://www.google.com/maps?q=Shivaji+Nagar+Pune&output=embed"></iframe>
+
+<div class="contact-form">
+<h3>📩 Contact Us</h3>
+
+<input type="text" id="name" placeholder="Your Name">
+<input type="email" id="email" placeholder="Your Email">
+<textarea rows="4" id="message" placeholder="Your Message"></textarea>
+<button onclick="sendEmail()">Send Message</button>
+</div>
+
+<div class="newsletter">
+<h3>📧 Subscribe to Newsletter</h3>
+<input type="email" id="newsletterEmail" placeholder="Enter Your Email">
+<button onclick="subscribe()">Subscribe</button>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-container">
+
+<div class="footer-section">
+<h4>Quick Links</h4>
+<a href="index.html">Home</a>
+<a href="cart.html">Cart</a>
+<a href="wishlist.html">Wishlist</a>
+</div>
+
+<div class="footer-section">
+<h4>Customer Support</h4>
+<a href="#">FAQs</a>
+<a href="#">Shipping Policy</a>
+<a href="#">Privacy Policy</a>
+</div>
+
+<div class="footer-section">
+<h4>Follow Us</h4>
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">YouTube</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 MyShop. All Rights Reserved.
+</div>
+
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="55px">
+</a>
+
+
+<script>
+
+(function(){
+emailjs.init("YOUR_PUBLIC_KEY");
+})();
+
+function sendEmail(){
+
+let params = {
+from_name: document.getElementById("name").value,
+from_email: document.getElementById("email").value,
+message: document.getElementById("message").value
+};
+
+emailjs.send("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID",params)
+.then(function(){
+alert("Message Sent Successfully ✅");
+});
+}
+
+function subscribe(){
+let email = document.getElementById("newsletterEmail").value;
+if(email===""){
+alert("Enter Email First");
+return;
+}
+alert("Subscribed Successfully 🎉");
+}
+
+</script>
+
+</body>
+</html>
